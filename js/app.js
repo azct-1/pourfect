@@ -56,7 +56,6 @@ document.body.dataset.look = "neon";
   bar.addEventListener("focusin", () => bar.classList.remove("tuck"));
   /* phones: after each tap in the Drink Builder, line the build area up with the top of the screen */
   let quiet = 0;
-  const _sc = window.onscroll;
   window.addEventListener(
     "scroll",
     () => {

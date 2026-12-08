@@ -1,6 +1,6 @@
 # Pourfect
 
-![tests](https://github.com/azct-1/pourfect/actions/workflows/tests.yml/badge.svg)
+[![tests](https://github.com/azct-1/pourfect/actions/workflows/tests.yml/badge.svg)](https://github.com/azct-1/pourfect/actions/workflows/tests.yml)
 ![no dependencies](https://img.shields.io/badge/app%20dependencies-none-2fd17a)
 ![tested with Playwright](https://img.shields.io/badge/tested%20with-Playwright%20%2B%20pytest-7a45e0)
 
