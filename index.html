@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Pourfect: study cocktail recipes with flash cards and a step-by-step drink builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pourfect: cocktail study cards and drink builder</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="appbar"><div class="appbar-in">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9z" fill="var(--accent)"/><path d="M12 13v7M8 20h8" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg><span>Pourfect</span></div>
+  <div class="bar-right"><button class="sugbtn pick" id="pickBtn">My drinks <span id="pickCount"></span></button>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-view="deck" aria-selected="true">Study Cards</button>
+    <button class="tab" role="tab" data-view="trainer" aria-selected="false">Drink Builder</button>
+    <button class="tab" role="tab" data-view="setup" aria-selected="false">Setup</button>
+  </nav></div>
+</div></header>
+<section class="view" id="v-deck">
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Study Cards</h1>
+      <p class="sub">Tap a card to flip it, then mark Got it or Study again.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="progress-label"><span>Known</span><span id="knownCount">0 / 38</span></div>
+      <div class="bar"><i id="knownBar"></i></div>
+    </div>
+  </header>
+
+  <div class="picker">
+    <div class="field"><label for="showSel">Show</label><select id="showSel"></select></div>
+    <div class="field"><label for="jumpSel">Drink</label><select id="jumpSel"></select></div>
+    <button class="btn-ghost" id="shuffle" aria-pressed="false">Shuffle</button>
+    <button class="btn-ghost" id="hideKnown" aria-pressed="false">Hide cards I know</button>
+    <details class="more" id="more"><summary class="btn-ghost">More ▾</summary>
+      <div class="menu">
+                <div class="menu-sec"><div class="menu-lab">Cost tags</div><div class="legend"><span><b class="tier t1">$</b> juice, syrup, soda</span><span><b class="tier t2">$$</b> liqueur, vermouth, wine</span><span><b class="tier t3">$$$</b> base spirit</span></div></div>
+        <div class="menu-sec keys"><div class="menu-lab">Keyboard</div><kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>G</kbd> got it · <kbd>A</kbd> again</div>
+        <button class="btn-ghost danger" id="reset">Reset progress</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="deckArea"></div>
+
+  <details>
+    <summary id="rulesSum">Bar rules</summary>
+    <div class="rules house" id="houseRules" hidden></div>
+    <div class="rules" id="stdRules">
+      <div class="rule"><b>Cheapest first</b>Juice and syrup, then liqueurs, then the base spirit. If you mess up early, you dump the cheap stuff.</div>
+      <div class="rule"><b>Ice goes in the tin last</b>Add ice right before you shake so the drink doesn’t water down while you pour.</div>
+      <div class="rule"><b>Shake vs. stir</b>Shake anything with citrus, juice, cream or egg. Stir all-spirit drinks: Manhattan, Martini, Negroni, Old Fashioned.</div>
+      <div class="rule"><b>Never shake bubbles</b>Soda, ginger beer, prosecco and champagne get topped at the end.</div>
+      <div class="rule"><b>Floats and sinks go last</b>Grenadine, cream and dark rum go last even when cheap. They make the look.</div>
+      <div class="rule"><b>Up vs. rocks</b>Up = no ice, chilled stemmed glass, double strained. Rocks = over fresh ice.</div>
+      <div class="rule"><b>Jigger math</b>1 oz ≈ 30 ml. ½ oz = 15 ml. ¾ oz = 22 ml. A “splash” is about ¼ oz.</div>
+      <div class="rule"><b>Free pour counting</b>Each count = ¼ oz, so <b style="display:inline;color:var(--accent)">1 oz = a 4 count</b>. ½ oz = 2 count · ¾ oz = 3 count · 1½ oz = 6 count · 2 oz = 8 count. <span style="display:block;margin-top:4px"><b style="display:inline;color:var(--accent)">Tip:</b> count each beat to the tempo of “Rumour Has It” by Adele.</span> Practice with water and a jigger to check yourself.</div>
+      <div class="rule"><b>“Dressed” shots</b>A shot ordered “dressed” comes with a rimmed glass and a wedge on the side: salt + lime for tequila, sugar + lemon for vodka or a Lemon Drop. If you’re not sure which, ask.</div>
+      <div class="rule"><b>Wine pours</b>A standard glass is <b style="display:inline;color:var(--accent)">5 oz</b> (about 150 ml), so a 750 ml bottle pours about 5 glasses. Sparkling: 4–5 oz in a flute. Dessert wine or port: 2–3 oz. Some bars pour 6 oz, so check your house pour and use the measuring line if your glasses have one.</div>
+      <div class="rule"><b>Fresh ice for serving</b>Strain shaken drinks over new ice. The shaking ice is broken and melts fast.</div>
+    </div>
+  </details>
+</div>
+</section>
+<section class="view" id="v-trainer" hidden>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Drink Builder</h1>
+      <p class="sub">Build each drink: glass → pour → mix → ice → garnish. Wrong picks get flagged.</p>
+    </div>
+    <span hidden><b id="perfect">0</b><b id="needCount">38</b><b id="streak">0</b></span>
+  </header>
+  <details class="rank" id="rank"><summary id="rankSum"></summary><div class="ladder" id="ladder"></div></details>
+
+  <div class="picker">
+    <div class="field"><label for="famSel">Family</label><select id="famSel"></select></div>
+    <div class="field"><label for="drinkSel">Drink</label><select id="drinkSel"></select></div>
+    <button class="btn primary" id="randomBtn">Random</button>
+    <button class="btn mode" id="modeBtn" aria-pressed="false">Needs work only</button>
+    <details class="more" id="more"><summary class="btn">More ▾</summary>
+      <div class="menu">
+        <label class="toggle" for="strict"><input type="checkbox" id="strict" checked> Enforce cheapest-first pour order</label>
+        <label class="toggle" for="showPattern"><input type="checkbox" id="showPattern" checked> Show family measurement pattern</label>
+        <button class="btn" id="restartBtn">Start this drink over</button>
+        <button class="btn danger" id="resetBtn">Reset scores</button>
+      </div>
+    </details>
+  </div>
+  <div class="fam-note" id="famNote" hidden></div>
+  <div class="station" id="station"></div>
+</div>
+</section>
+<section class="view" id="v-setup" hidden>
+<div class="setup">
+  <div class="setup-head">
+    <div>
+      <h1>My setup</h1>
+      <p class="sub" id="setupSummary">Choose drinks to study, add your own, or scan a bar’s menu.</p>
+    </div>
+    <p class="modenote" id="modeNote"></p>
+  </div>
+
+  <div class="subtabs" role="tablist" aria-label="Setup sections">
+    <button role="tab" class="subtab" data-sub="drinks" aria-selected="true">Drink list</button>
+    <button role="tab" class="subtab" data-sub="add" aria-selected="false" id="addTab">Add a recipe</button>
+    <button role="tab" class="subtab" data-sub="scan" aria-selected="false">Scan a menu <span class="badge" id="draftBadge" hidden></span></button>
+    <button role="tab" class="subtab" data-sub="rules" aria-selected="false">House rules</button>
+  </div>
+
+  <!-- DRINK LIST -->
+  <section class="pane" data-pane="drinks">
+    <div class="pane-grid">
+      <div class="box">
+        <div class="box-head">
+          <div><h2>Standard drinks</h2><p class="hint">Tick the drinks you want to study. Unticked drinks are hidden.</p></div>
+          <div class="btnrow"><button class="sbtn" id="selAll">Select all</button><button class="sbtn" id="selNone">Clear all</button></div>
+        </div>
+        <input class="sinput" id="stdSearch" type="search" placeholder="Search drinks" aria-label="Search standard drinks">
+        <div id="stdList" class="stdlist"></div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <div><h2>Your recipes</h2><p class="hint">Drinks you added by hand or from a menu scan, like a bar’s specialty list.</p></div>
+          <button class="sbtn primary" id="newRecipe">+ Add a recipe</button>
+        </div>
+        <div id="houseList" class="houselist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD / EDIT RECIPE -->
+  <section class="pane" data-pane="add" hidden>
+    <form class="box recipe-form" id="rForm" novalidate>
+      <div class="box-head"><div><h2 id="formTitle">Add a recipe</h2><p class="hint" id="formHint">List ingredients in the order you pour them, cheapest first. The trainer checks that order.</p></div></div>
+      <div class="fgrid">
+        <label class="f wide"><span>Drink name</span><input id="fName" class="sinput" required placeholder="e.g. Spicy Paloma"></label>
+        <label class="f"><span>Type</span><select id="fKind" class="sinput"><option>Cocktail</option><option>Shot</option></select></label>
+        <label class="f"><span>Base spirit</span><select id="fSp" class="sinput"></select></label>
+        <label class="f"><span>Drink family</span><select id="fFam" class="sinput"></select></label>
+        <label class="f"><span>Glass</span><select id="fGlass" class="sinput"></select></label>
+        <label class="f"><span>Method</span><select id="fMethod" class="sinput"></select></label>
+        <label class="f"><span>Served</span><select id="fServe" class="sinput"></select></label>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-head"><h3>Ingredients <small>in pour order</small></h3><button type="button" class="sbtn" id="addIng">+ Add ingredient</button></div>
+        <div class="ing-head" aria-hidden="true"><span>Amount</span><span>Ingredient</span><span>Cost</span><span>Note</span><span></span></div>
+        <div id="ingRows"></div>
+        <datalist id="amtList"></datalist><datalist id="ingList"></datalist>
+      </div>
+
+      <div class="fsec">
+        <h3>Garnish</h3>
+        <div id="garBox" class="garbox"></div>
+      </div>
+
+      <div class="fgrid">
+        <label class="f wide"><span>Build steps <small>one per line, optional. Leave blank and we’ll write standard steps from the method.</small></span><textarea id="fSteps" class="sinput" rows="4" placeholder="Rim the glass with Tajín.&#10;Shake and strain over fresh ice."></textarea></label>
+        <label class="f wide"><span>Memory hook <small>optional, shown on the card</small></span><input id="fHook" class="sinput" placeholder="e.g. Paloma = tequila’s grapefruit soda"></label>
+        <label class="f wide"><span>House note <small>optional</small></span><input id="fNote" class="sinput" placeholder="e.g. Ask if they want it spicy"></label>
+      </div>
+
+      <div class="fsec photo-sec">
+        <h3>Photo <small>optional</small></h3>
+        <div class="photo-row"><div class="photo-prev" id="fPhotoPrev">No photo</div>
+          <div class="btnrow"><label class="sbtn filebtn">Upload photo<input type="file" id="fPhoto" accept="image/*"></label><button type="button" class="sbtn" id="fPhotoRm" hidden>Remove photo</button></div></div>
+      </div>
+
+      <p class="ferr" id="fErr" role="alert" hidden></p>
+      <div class="btnrow end"><button type="button" class="sbtn" id="fCancel">Cancel</button><button type="submit" class="sbtn primary" id="fSave">Save recipe</button></div>
+    </form>
+  </section>
+
+  <!-- SCAN MENU -->
+  <section class="pane" data-pane="scan" hidden>
+    <div class="pane-grid">
+      <div class="box">
+        <div class="box-head"><div><h2>Scan a menu</h2><p class="hint">Upload photos of your drink menu or paste its text. Claude drafts a recipe for each drink, then you review every one before staff see it.</p></div></div>
+        <div id="scanOff" class="callout" hidden></div>
+        <div id="scanOn">
+          <div class="photo-row" id="menuPhotoRow"><label class="sbtn filebtn">Add menu photos<input type="file" id="menuFiles" accept="image/*" multiple></label><span class="hint" id="menuFileNote">No photos chosen</span></div>
+          <label class="f wide"><span>Or paste the menu text</span><textarea id="menuText" class="sinput" rows="7" placeholder="PALOMA — Tequila, grapefruit, lime, salted rim  $12&#10;HOUSE OLD FASHIONED — Bourbon, demerara, orange bitters  $14"></textarea></label>
+          <div class="btnrow end"><button class="sbtn primary" id="scanBtn">Draft recipes</button></div>
+          <p class="hint" id="scanStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-head"><div><h2>Needs review <span class="count" id="draftCount"></span></h2><p class="hint">Menus rarely list measurements, so these are standard specs. Adjust them to your house specs before adding.</p></div></div>
+        <div id="draftList" class="draftlist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOUSE RULES -->
+  <section class="pane" data-pane="rules" hidden>
+    <div class="pane-grid">
+      <div class="box">
+        <div class="box-head"><div><h2 id="ruleFormTitle">Add a house rule</h2><p class="hint">House rules show in the Bar rules section of the flash cards.</p></div></div>
+        <form id="ruleForm" novalidate>
+          <label class="f wide"><span>Rule title</span><input id="rTitle" class="sinput" placeholder="e.g. Card every guest under 40"></label>
+          <label class="f wide"><span>Details</span><textarea id="rText" class="sinput" rows="3" placeholder="Check ID for anyone who looks under 40, every time, even regulars."></textarea></label>
+          <p class="ferr" id="rErr" role="alert" hidden></p>
+          <div class="btnrow end"><button type="button" class="sbtn" id="rCancel" hidden>Cancel edit</button><button type="submit" class="sbtn primary" id="rSave">Add rule</button></div>
+        </form>
+        <label class="toggle-row"><input type="checkbox" id="showStd"> Show the standard bar rules too</label>
+      </div>
+      <div class="box">
+        <div class="box-head"><div><h2>Your house rules</h2></div></div>
+        <div id="ruleList" class="rulelist"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</section>
+<dialog id="pickDlg" class="sugdlg pickdlg" aria-labelledby="pkTitle">
+  <div class="pk">
+    <div class="box-head"><div><h2 id="pkTitle">My drinks</h2><p class="hint">Pick the drinks you want in Study Cards and the Drink Builder. This only changes what you see.</p></div><button type="button" class="ib" id="pkX" aria-label="Close">✕</button></div>
+    <div class="pk-tools">
+      <input id="pkSearch" class="sinput" type="search" placeholder="Search drinks or ingredients" aria-label="Search drinks">
+      <select id="pkType" class="sinput" aria-label="Drink type"></select>
+    </div>
+    <div class="btnrow pk-bulk"><span class="hint" id="pkCount"></span><span class="grow"></span><button type="button" class="sbtn" id="pkAll">Select shown</button><button type="button" class="sbtn" id="pkNone">Clear shown</button></div>
+    <div id="pkList" class="stdlist pklist"></div>
+    <div class="btnrow end"><button type="button" class="sbtn primary" id="pkDone">Done</button></div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/library.js"></script>
+<script src="js/study-cards.js"></script>
+<script src="js/drink-builder.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/my-drinks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
