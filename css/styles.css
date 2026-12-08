@@ -5567,3 +5567,55 @@ body[data-look="neon"] #v-deck .stage .face::after {
     font-size: 0.6rem;
   }
 }
+
+/* How-to note for first-time visitors (see the end of js/app.js) */
+.howto {
+  max-width: 928px; /* lines up with the Study Cards column (960px minus its 16px padding) */
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+.howto[hidden] {
+  display: none;
+}
+.howto p {
+  margin: 0;
+  flex: 1 1 320px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.howto b {
+  color: var(--accent);
+}
+.howto-x {
+  font: inherit;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.howto-x:hover {
+  filter: brightness(1.1);
+}
+.howto-x:active {
+  transform: translateY(1px);
+}
+.howto-x:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-width: 960px) {
+  .howto {
+    margin-inline: 16px;
+  }
+}

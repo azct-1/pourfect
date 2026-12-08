@@ -84,3 +84,22 @@ document.body.dataset.look = "neon";
       );
     });
 })();
+
+/* How-to note for first-time visitors (for example, recruiters opening the live demo).
+ * It shows until someone clicks "Got it", then stays hidden on that browser.
+ * If saved data can't be read or written (private mode), it simply shows each visit. */
+(function () {
+  const note = document.getElementById("howto");
+  if (!note) return;
+  let seen = false;
+  try {
+    seen = localStorage.getItem("pf-howto-seen") === "1";
+  } catch (e) {}
+  note.hidden = seen;
+  document.getElementById("howtoX").onclick = () => {
+    note.hidden = true;
+    try {
+      localStorage.setItem("pf-howto-seen", "1");
+    } catch (e) {}
+  };
+})();

@@ -82,3 +82,14 @@ def test_got_it_updates_known_count(page):
     page.click("#flip")
     page.click("#v-deck button:has-text('Got it')")
     assert "1 / 70" in page.locator("#v-deck .progress").inner_text()
+
+
+def test_how_to_note_shows_first_and_stays_closed(page):
+    """First-time visitors (like a recruiter) see how to use the demo, once."""
+    note = page.locator("#howto")
+    assert note.is_visible()
+    assert "Drink Builder" in note.inner_text() and "nothing is sent anywhere" in note.inner_text()
+    page.click("#howtoX")
+    assert not note.is_visible()
+    page.reload()
+    assert not page.locator("#howto").is_visible()

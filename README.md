@@ -11,6 +11,14 @@ to memorize, so I made two tools that drill them: **Study Cards** (flash cards) 
 It's plain HTML, CSS and JavaScript with no frameworks and no build step. It runs offline, and
 your progress stays in your own browser.
 
+## Try it
+
+**[Open the live demo](https://azct-1.github.io/pourfect/)** (free, no sign-in)
+
+**How to use it:** Pick Study Cards to quiz yourself, or Drink Builder to make a cocktail step by
+step and get graded on each step. It works offline, your progress stays in your own browser, and
+nothing is sent anywhere.
+
 ![Study Cards showing a Margarita recipe in pour order](docs/study-cards.png)
 
 ## Highlights
@@ -25,7 +33,7 @@ your progress stays in your own browser.
   escaped so it can't run as code.
 - **Private by design:** a Content-Security-Policy blocks every network request, fonts are
   bundled, and there are no trackers, accounts or keys.
-- **19 automated browser tests** run on every push, including a robot that builds all 70
+- **20 automated browser tests** run on every push, including a robot that builds all 70
   drinks start to finish.
 
 ![Drink Builder mid-pour: Tequila Sunrise with orange juice and tequila poured](docs/drink-builder.png)
